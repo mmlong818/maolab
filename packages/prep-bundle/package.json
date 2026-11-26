@@ -22,10 +22,12 @@
     "@deepseek-ai/dsh-tools": "0.2.0-rc.2",
     "@maolab/course": "workspace:*",
     "@maolab/domain": "workspace:*",
+    "@maolab-core/db": "file:../../../maolab-core/packages/db",
     "@maolab-core/harness": "file:../../../maolab-core/packages/harness",
     "tsx": "^4.20.3"
   },
   "dependenciesMeta": {
+    "@maolab-core/db": { "injected": true },
     "@maolab-core/harness": { "injected": true }
   },
   "devDependencies": {

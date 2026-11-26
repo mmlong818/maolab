@@ -33,6 +33,7 @@
     "@deepseek-ai/dsh-tools": "0.2.0-rc.2",
     "@maolab/domain": "workspace:*",
     "@maolab/prep-bundle": "workspace:*",
+    "@maolab-core/db": "file:../../../maolab-core/packages/db",
     "@maolab-core/harness": "file:../../../maolab-core/packages/harness",
     "pg": "^8.16.3"
   },
@@ -50,6 +51,9 @@
     "vitest": "^3.2.4"
   },
   "dependenciesMeta": {
+    "@maolab-core/db": {
+      "injected": true
+    },
     "@maolab-core/harness": {
       "injected": true
     },

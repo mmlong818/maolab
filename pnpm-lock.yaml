@@ -19,13 +19,16 @@ importers:
         version: file:../maolab-core/packages/agentia-auth-node
       '@maolab-core/auth':
         specifier: file:../../../maolab-core/packages/auth
-        version: file:../maolab-core/packages/auth(@agentia/auth-node@file:../maolab-core/packages/agentia-auth-node)(pg@8.23.1)
+        version: file:../maolab-core/packages/auth(@agentia/auth-node@file:../maolab-core/packages/agentia-auth-node)(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(pg@8.23.1)
       '@maolab-core/course-package':
         specifier: file:../../../maolab-core/packages/course-package
         version: file:../maolab-core/packages/course-package
+      '@maolab-core/db':
+        specifier: file:../../../maolab-core/packages/db
+        version: file:../maolab-core/packages/db(pg@8.23.1)
       '@maolab-core/knowledge':
         specifier: file:../../../maolab-core/packages/knowledge
-        version: file:../maolab-core/packages/knowledge(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
+        version: file:../maolab-core/packages/knowledge(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
       '@maolab-core/types':
         specifier: file:../../../maolab-core/packages/types
         version: file:../maolab-core/packages/types
@@ -53,6 +56,8 @@ importers:
       '@maolab-core/auth':
         injected: true
       '@maolab-core/course-package':
+        injected: true
+      '@maolab-core/db':
         injected: true
       '@maolab-core/knowledge':
         injected: true
@@ -95,9 +100,12 @@ importers:
       '@deepseek-ai/dsh-tools':
         specifier: 0.2.0-rc.2
         version: 0.2.0-rc.2(52b5a8ab481be2b3d891c22a71641755)
+      '@maolab-core/db':
+        specifier: file:../../../maolab-core/packages/db
+        version: file:../maolab-core/packages/db(pg@8.23.1)
       '@maolab-core/harness':
         specifier: file:../../../maolab-core/packages/harness
-        version: file:../maolab-core/packages/harness(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-llm@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)))(@deepseek-ai/dsh-session-persistence@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-brand@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))(@deepseek-ai/dsh-session@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))))(@deepseek-ai/dsh-timeout@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)))(@deepseek-ai/dsh-session@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))))(@deepseek-ai/dsh-tools@0.2.0-rc.2(52b5a8ab481be2b3d891c22a71641755))
+        version: file:../maolab-core/packages/harness(2b84772f77cd7f9c192feb4122e439b8)
       '@maolab/domain':
         specifier: workspace:*
         version: link:../../packages/domain
@@ -112,6 +120,8 @@ importers:
         injected: true
       '@maolab-core/auth':
         injected: true
+      '@maolab-core/db':
+        injected: true
       '@maolab-core/harness':
         injected: true
       '@maolab-core/knowledge':
@@ -124,10 +134,10 @@ importers:
         version: file:../maolab-core/packages/agentia-auth-node
       '@maolab-core/auth':
         specifier: file:../../../maolab-core/packages/auth
-        version: file:../maolab-core/packages/auth(@agentia/auth-node@file:../maolab-core/packages/agentia-auth-node)(pg@8.23.1)
+        version: file:../maolab-core/packages/auth(@agentia/auth-node@file:../maolab-core/packages/agentia-auth-node)(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(pg@8.23.1)
       '@maolab-core/knowledge':
         specifier: file:../../../maolab-core/packages/knowledge
-        version: file:../maolab-core/packages/knowledge(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
+        version: file:../maolab-core/packages/knowledge(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
       '@maolab-core/types':
         specifier: file:../../../maolab-core/packages/types
         version: file:../maolab-core/packages/types
@@ -291,19 +301,22 @@ importers:
         version: file:../maolab-core/packages/agentia-auth-node
       '@maolab-core/auth':
         specifier: file:../../../maolab-core/packages/auth
-        version: file:../maolab-core/packages/auth(@agentia/auth-node@file:../maolab-core/packages/agentia-auth-node)(pg@8.23.1)
+        version: file:../maolab-core/packages/auth(@agentia/auth-node@file:../maolab-core/packages/agentia-auth-node)(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(pg@8.23.1)
       '@maolab-core/course-package':
         specifier: file:../../../maolab-core/packages/course-package
         version: file:../maolab-core/packages/course-package
+      '@maolab-core/db':
+        specifier: file:../../../maolab-core/packages/db
+        version: file:../maolab-core/packages/db(pg@8.23.1)
       '@maolab-core/knowledge':
         specifier: file:../../../maolab-core/packages/knowledge
-        version: file:../maolab-core/packages/knowledge(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
+        version: file:../maolab-core/packages/knowledge(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
       '@maolab-core/types':
         specifier: file:../../../maolab-core/packages/types
         version: file:../maolab-core/packages/types
       drizzle-orm:
         specifier: ^0.44.5
-        version: 0.44.7(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(pg@8.23.1)
+        version: 0.44.7(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
       pg:
         specifier: ^8.16.3
         version: 8.23.1
@@ -313,6 +326,8 @@ importers:
       '@maolab-core/auth':
         injected: true
       '@maolab-core/course-package':
+        injected: true
+      '@maolab-core/db':
         injected: true
       '@maolab-core/knowledge':
         injected: true
@@ -352,9 +367,12 @@ importers:
       '@deepseek-ai/dsh-tools':
         specifier: 0.2.0-rc.2
         version: 0.2.0-rc.2(52b5a8ab481be2b3d891c22a71641755)
+      '@maolab-core/db':
+        specifier: file:../../../maolab-core/packages/db
+        version: file:../maolab-core/packages/db(pg@8.23.1)
       '@maolab-core/harness':
         specifier: file:../../../maolab-core/packages/harness
-        version: file:../maolab-core/packages/harness(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-llm@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)))(@deepseek-ai/dsh-session-persistence@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-brand@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))(@deepseek-ai/dsh-session@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))))(@deepseek-ai/dsh-timeout@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)))(@deepseek-ai/dsh-session@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))))(@deepseek-ai/dsh-tools@0.2.0-rc.2(52b5a8ab481be2b3d891c22a71641755))
+        version: file:../maolab-core/packages/harness(2b84772f77cd7f9c192feb4122e439b8)
       '@maolab/course':
         specifier: workspace:*
         version: link:../course
@@ -365,6 +383,8 @@ importers:
         specifier: ^4.20.3
         version: 4.23.15
     dependenciesMeta:
+      '@maolab-core/db':
+        injected: true
       '@maolab-core/harness':
         injected: true
     devDependencies:
@@ -396,9 +416,12 @@ importers:
       '@maolab-core/course-package':
         specifier: file:../../../maolab-core/packages/course-package
         version: file:../maolab-core/packages/course-package
+      '@maolab-core/db':
+        specifier: file:../../../maolab-core/packages/db
+        version: file:../maolab-core/packages/db(pg@8.23.1)
       '@maolab-core/knowledge':
         specifier: file:../../../maolab-core/packages/knowledge
-        version: file:../maolab-core/packages/knowledge(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
+        version: file:../maolab-core/packages/knowledge(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
       '@maolab-core/types':
         specifier: file:../../../maolab-core/packages/types
         version: file:../maolab-core/packages/types
@@ -422,6 +445,8 @@ importers:
         version: 4.23.15
     dependenciesMeta:
       '@maolab-core/course-package':
+        injected: true
+      '@maolab-core/db':
         injected: true
       '@maolab-core/knowledge':
         injected: true
@@ -3912,24 +3937,46 @@ packages:
     resolution: {directory: ../maolab-core/packages/auth, type: directory}
     peerDependencies:
       '@agentia/auth-node': 0.2.0
+      '@maolab-core/db': ^0.1.0
       pg: ^8.16.3
 
   '@maolab-core/course-package@file:../maolab-core/packages/course-package':
     resolution: {directory: ../maolab-core/packages/course-package, type: directory}
 
+  '@maolab-core/db@file:../maolab-core/packages/db':
+    resolution: {directory: ../maolab-core/packages/db, type: directory}
+    peerDependencies:
+      mysql2: ^3
+      pg: ^8.16.3
+    peerDependenciesMeta:
+      mysql2:
+        optional: true
+
   '@maolab-core/harness@file:../maolab-core/packages/harness':
     resolution: {directory: ../maolab-core/packages/harness, type: directory}
     peerDependencies:
       '@deepseek-ai/cordis': 4.0.4
+      '@deepseek-ai/dsh-attachment': 0.2.0-rc.2
+      '@deepseek-ai/dsh-attachment-local': 0.2.0-rc.2
       '@deepseek-ai/dsh-llm': 0.2.0-rc.2
       '@deepseek-ai/dsh-scope': 0.2.0-rc.2
       '@deepseek-ai/dsh-session': 0.2.0-rc.2
       '@deepseek-ai/dsh-session-persistence': 0.2.0-rc.2
       '@deepseek-ai/dsh-tools': 0.2.0-rc.2
+      '@maolab-core/db': ^0.1.0
+      '@maolab-core/storage': '*'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-attachment':
+        optional: true
+      '@deepseek-ai/dsh-attachment-local':
+        optional: true
+      '@maolab-core/storage':
+        optional: true
 
   '@maolab-core/knowledge@file:../maolab-core/packages/knowledge':
     resolution: {directory: ../maolab-core/packages/knowledge, type: directory}
     peerDependencies:
+      '@maolab-core/db': ^0.1.0
       '@maolab-core/types': ^0.1.0
       pg: ^8.16.3
 
@@ -4287,6 +4334,9 @@ packages:
   '@smithy/core@3.36.0':
     resolution: {integrity: sha512-3hJiwG1F5t1SoXqp/yOCmYXziyx7ZVqF63S5W6YU201e/qwVaHPex+E/3vvyY9a3ORq/b+BydeNZpP2saQ9X2g==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.5.2':
     resolution: {integrity: sha512-A9uSdn72ozbRUSit0eib0TW7nXuNPlaeM0zcGkJ+nE6tFcSDbnmtwoxbTCFBukVQcszDAyvsd7+rTduPTXpygg==}
@@ -5190,6 +5240,10 @@ packages:
 
   koffi@3.1.1:
     resolution: {integrity: sha512-mRX6AMeeKCxSOeOopqAcLAl5jcNvge7NAG8l7rF/8gGJATI0tdHFYjteIdE0mGOtWdsrJOij+PjnP8Q9c1gwgA==}
+
+  kysely@0.29.9:
+    resolution: {integrity: sha512-K48ErswC3MlIcBqR0pYIIEl+n9rIgwxgzaM1FxKHMXn7egxr1NHj7bCeF98mXl9A3/QoL5I7mo5S/mLXgeDgGA==}
+    engines: {node: '>=22.0.0'}
 
   lie@3.3.0:
     resolution: {integrity: sha512-UaiMJzeWRlEujzAuw5LokY1L5ecNQYZKfmyZ9L7wDHb/p5etKaxXhohBcrw0EYby+G/NA52vRSN4N39dxHAIwQ==}
@@ -10052,9 +10106,10 @@ snapshots:
   '@koromix/koffi-win32-x64@3.1.1':
     optional: true
 
-  '@maolab-core/auth@file:../maolab-core/packages/auth(@agentia/auth-node@file:../maolab-core/packages/agentia-auth-node)(pg@8.23.1)':
+  '@maolab-core/auth@file:../maolab-core/packages/auth(@agentia/auth-node@file:../maolab-core/packages/agentia-auth-node)(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(pg@8.23.1)':
     dependencies:
       '@agentia/auth-node': file:../maolab-core/packages/agentia-auth-node
+      '@maolab-core/db': file:../maolab-core/packages/db(pg@8.23.1)
       pg: 8.23.1
 
   '@maolab-core/course-package@file:../maolab-core/packages/course-package':
@@ -10062,7 +10117,12 @@ snapshots:
       fflate: 0.8.3
       zod: 4.6.7
 
-  '@maolab-core/harness@file:../maolab-core/packages/harness(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-llm@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)))(@deepseek-ai/dsh-session-persistence@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-brand@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))(@deepseek-ai/dsh-session@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))))(@deepseek-ai/dsh-timeout@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)))(@deepseek-ai/dsh-session@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))))(@deepseek-ai/dsh-tools@0.2.0-rc.2(52b5a8ab481be2b3d891c22a71641755))':
+  '@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1)':
+    dependencies:
+      kysely: 0.29.9
+      pg: 8.23.1
+
+  '@maolab-core/harness@file:../maolab-core/packages/harness(2b84772f77cd7f9c192feb4122e439b8)':
     dependencies:
       '@deepseek-ai/cordis': 4.0.4(@deepseek-ai/cordis-plugin-include@1.0.9)(@deepseek-ai/cordis-plugin-loader@1.0.5)
       '@deepseek-ai/dsh-llm': 0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)
@@ -10070,12 +10130,17 @@ snapshots:
       '@deepseek-ai/dsh-session': 0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)))
       '@deepseek-ai/dsh-session-persistence': 0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-brand@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))(@deepseek-ai/dsh-session@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-scope@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-invariants@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))))(@deepseek-ai/dsh-timeout@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))
       '@deepseek-ai/dsh-tools': 0.2.0-rc.2(52b5a8ab481be2b3d891c22a71641755)
+      '@maolab-core/db': file:../maolab-core/packages/db(pg@8.23.1)
       pg: 8.23.1
+    optionalDependencies:
+      '@deepseek-ai/dsh-attachment': 0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-brand@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))
+      '@deepseek-ai/dsh-attachment-local': 0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-attachment@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)(@deepseek-ai/dsh-brand@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4)))(@deepseek-ai/dsh-home-paths@0.2.0-rc.2(@deepseek-ai/cordis@4.0.4))(@types/node@24.19.2)
     transitivePeerDependencies:
       - pg-native
 
-  '@maolab-core/knowledge@file:../maolab-core/packages/knowledge(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)':
+  '@maolab-core/knowledge@file:../maolab-core/packages/knowledge(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)':
     dependencies:
+      '@maolab-core/db': file:../maolab-core/packages/db(pg@8.23.1)
       '@maolab-core/types': file:../maolab-core/packages/types
       pg: 8.23.1
 
@@ -10812,10 +10877,11 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.23.15
 
-  drizzle-orm@0.44.7(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(pg@8.23.1):
+  drizzle-orm@0.44.7(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1):
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
       '@types/pg': 8.23.1
+      kysely: 0.29.9
       pg: 8.23.1
 
   ecdsa-sig-formatter@1.0.11:
@@ -11259,6 +11325,8 @@ snapshots:
       '@koromix/koffi-win32-arm64': 3.1.1
       '@koromix/koffi-win32-ia32': 3.1.1
       '@koromix/koffi-win32-x64': 3.1.1
+
+  kysely@0.29.9: {}
 
   lie@3.3.0:
     dependencies:

@@ -14,6 +14,7 @@
     "panel-smoke": "tsx scripts/prep-panel-smoke.ts"
   },
   "dependencies": {
+    "@maolab-core/db": "file:../../../maolab-core/packages/db",
     "@maolab-core/course-package": "file:../../../maolab-core/packages/course-package",
     "@maolab-core/knowledge": "file:../../../maolab-core/packages/knowledge",
     "@maolab-core/types": "file:../../../maolab-core/packages/types",
@@ -25,6 +26,9 @@
     "tsx": "^4.20.3"
   },
   "dependenciesMeta": {
+    "@maolab-core/db": {
+      "injected": true
+    },
     "@maolab-core/course-package": {
       "injected": true
     },

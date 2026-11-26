@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@agentia/auth-node": "file:../../../maolab-core/packages/agentia-auth-node",
+    "@maolab-core/db": "file:../../../maolab-core/packages/db",
     "@maolab-core/auth": "file:../../../maolab-core/packages/auth",
     "@maolab-core/course-package": "file:../../../maolab-core/packages/course-package",
     "@maolab-core/knowledge": "file:../../../maolab-core/packages/knowledge",
@@ -27,6 +28,9 @@
   },
   "dependenciesMeta": {
     "@agentia/auth-node": {
+      "injected": true
+    },
+    "@maolab-core/db": {
       "injected": true
     },
     "@maolab-core/auth": {
