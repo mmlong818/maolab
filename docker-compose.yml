@@ -62,6 +62,11 @@ services:
       - YUNYI_INTERNAL_KEY=${YUNYI_INTERNAL_KEY:-}
       # 课程包签名私钥（导出给自习室的课程包）：容器内 PEM 文件的路径，私钥以只读卷或平台密钥文件挂入
       - MAOLAB_PACKAGE_SIGNING_KEY=${MAOLAB_PACKAGE_SIGNING_KEY:-}
+      # 知识点 seed（kp-cn 包生成，git 忽略、随镜像带入，如 /src/apps/prep-api/seed/kp-seed.jsonl.gz）与验签公钥（已入库）。
+      # 漏配公钥只记 `kp seed REJECTED`、不导入（旧数据保留）；库里没有 kp-cn 时导出课程包报 KNOWLEDGE_DATASET_MISSING。
+      # 运行手册：maolab-ai-learning 仓库 docs/deploy/2026-12-03-kp-packages.md
+      - MAOLAB_KP_SEED_FILE=${MAOLAB_KP_SEED_FILE:-}
+      - MAOLAB_KP_PUBLIC_KEYS=${MAOLAB_KP_PUBLIC_KEYS:-/src/apps/prep-api/seed/kp-public-keys.pem}
     restart: unless-stopped
 
   # -------- 备课宿主（dsh：控制网关 + prep-bundle） --------

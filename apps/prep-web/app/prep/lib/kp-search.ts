@@ -1,4 +1,4 @@
-// 知识点检索（S3）：k12-knowledge-points 数据集没有教材章节树，老师先选学段，再选学科或输入关键词检索。
+// 知识点检索（S3）：kp-cn 数据集；备课暂不按教材章节树选，老师先选学段，再选学科或输入关键词检索。
 import type { PrepKnowledgeFacets, PrepKnowledgePoint } from './api'
 import type { KpChoice } from './kp-selection'
 

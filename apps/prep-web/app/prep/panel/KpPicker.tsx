@@ -1,6 +1,6 @@
 'use client'
 
-// 选知识点（S3）：k12-knowledge-points 数据集没有教材章节树，按学段、学科与关键词检索（/api/prep/knowledge/*）。
+// 选知识点（S3）：kp-cn 数据集；备课暂不按教材章节树选，按学段、学科与关键词检索（/api/prep/knowledge/*）。
 // 已选的知识点跨多次检索保留，最多 6 个（kp-selection）。换学段时学科清空；迟到的检索结果按请求序号丢弃。
 import { useEffect, useRef, useState } from 'react'
 import { prepApi, type PrepKnowledgeFacets, type PrepKnowledgePoint } from '../lib/api'

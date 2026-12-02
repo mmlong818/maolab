@@ -1,4 +1,4 @@
-// 备课用知识点读取：按 id 取 kp.knowledge_points（maolab-core/knowledge 导入的 k12-knowledge-points 数据集），列名与旧 SQLite 相同，
+// 备课用知识点读取：按 id 取 kp.knowledge_points（maolab-core/knowledge 由 kp-cn 包 seed 导入的 kp-cn 数据集），列名与旧 SQLite 相同，
 // annotations 转回 JSON 文本，交给 @maolab/course 的解析函数。K12：不按学段过滤。空 grade_band 读成 null。
 // k12 数据集没有教材正文证据（旧库的 knowledge_point_sources），来源一律为空：备课的来源摘录按"无教材依据"处理（docs/ISSUES.md 4）。
 import type pg from 'pg'

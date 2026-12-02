@@ -8,7 +8,7 @@ import type { PrepJob, PrepWorkbench } from './panel-model'
 export interface PrepCourseRow { courseId: string; topic: string; qualityStatus: string; planStatus: string | null; sessionStatus: string | null; createdAt: number }
 export interface PrepPageRow { pageId: string; order: number; purpose: string; learningAction?: string; needsImage: boolean; status: string; lastDiagnostic: string | null; render: { evidenceId: string; blocking: boolean; issues: string[] } | null; accepted: boolean }
 
-/** 知识点检索结果（/api/prep/knowledge/search）：k12-knowledge-points 数据集 */
+/** 知识点检索结果（/api/prep/knowledge/search）：kp-cn 数据集 */
 export interface PrepKnowledgePoint { id: string; name: string; subject: string; gradeBand: string; summary: string }
 export interface PrepKnowledgeFacets { datasetVersion: string | null; gradeBands: Array<{ gradeBand: string; subjects: string[] }> }
 
