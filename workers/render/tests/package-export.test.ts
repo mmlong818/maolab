@@ -85,7 +85,7 @@ test('an accepted course becomes a signed package the study room can read, with 
   const draft = packageDraftOf(t.course)
   if (!draft.ok) throw new Error('fixture not ready')
   const content = packageContentOf(draft.draft.snapshot)
-  expect(pkg.manifest).toMatchObject({ packageId: PACKAGE_ID, version: 1, subject: '语文', gradeBand: '初中', pageCount: content.pages.length, kpIds: [...PREP_FIXTURE_KP_IDS], exporter: { product: 'maolab', coreVersion: '0.1.0' }, knowledgeDataset: { name: 'k12-knowledge-points', version: '2026-10-01T00:00:00Z' } })
+  expect(pkg.manifest).toMatchObject({ packageId: PACKAGE_ID, version: 1, subject: '语文', gradeBand: '初中', pageCount: content.pages.length, kpIds: [...PREP_FIXTURE_KP_IDS], exporter: { product: 'maolab', coreVersion: '0.1.0' }, knowledgeDataset: { name: 'kp-cn', version: '2026-10-01T00:00:00Z' }, curriculum: 'cn-2022', knowledgePackage: { dataset: 'kp-cn', version: '2026-10-01T00:00:00Z' } })
   expect(pkg.lesson.pages.map((p) => p.title)).toEqual(content.pages.map((p) => p.title))
   expect(pkg.lesson.outline).toBe(content.outline)
   expect(t.urls).toHaveLength(content.pages.length)

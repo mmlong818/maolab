@@ -28,7 +28,7 @@ importers:
         version: file:../maolab-core/packages/db(pg@8.23.1)
       '@maolab-core/knowledge':
         specifier: file:../../../maolab-core/packages/knowledge
-        version: file:../maolab-core/packages/knowledge(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
+        version: file:../maolab-core/packages/knowledge(@maolab-core/course-package@file:../maolab-core/packages/course-package)(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
       '@maolab-core/types':
         specifier: file:../../../maolab-core/packages/types
         version: file:../maolab-core/packages/types
@@ -120,6 +120,8 @@ importers:
         injected: true
       '@maolab-core/auth':
         injected: true
+      '@maolab-core/course-package':
+        injected: true
       '@maolab-core/db':
         injected: true
       '@maolab-core/harness':
@@ -135,9 +137,12 @@ importers:
       '@maolab-core/auth':
         specifier: file:../../../maolab-core/packages/auth
         version: file:../maolab-core/packages/auth(@agentia/auth-node@file:../maolab-core/packages/agentia-auth-node)(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(pg@8.23.1)
+      '@maolab-core/course-package':
+        specifier: file:../../../maolab-core/packages/course-package
+        version: file:../maolab-core/packages/course-package
       '@maolab-core/knowledge':
         specifier: file:../../../maolab-core/packages/knowledge
-        version: file:../maolab-core/packages/knowledge(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
+        version: file:../maolab-core/packages/knowledge(@maolab-core/course-package@file:../maolab-core/packages/course-package)(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
       '@maolab-core/types':
         specifier: file:../../../maolab-core/packages/types
         version: file:../maolab-core/packages/types
@@ -310,7 +315,7 @@ importers:
         version: file:../maolab-core/packages/db(pg@8.23.1)
       '@maolab-core/knowledge':
         specifier: file:../../../maolab-core/packages/knowledge
-        version: file:../maolab-core/packages/knowledge(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
+        version: file:../maolab-core/packages/knowledge(@maolab-core/course-package@file:../maolab-core/packages/course-package)(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
       '@maolab-core/types':
         specifier: file:../../../maolab-core/packages/types
         version: file:../maolab-core/packages/types
@@ -421,7 +426,7 @@ importers:
         version: file:../maolab-core/packages/db(pg@8.23.1)
       '@maolab-core/knowledge':
         specifier: file:../../../maolab-core/packages/knowledge
-        version: file:../maolab-core/packages/knowledge(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
+        version: file:../maolab-core/packages/knowledge(@maolab-core/course-package@file:../maolab-core/packages/course-package)(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)
       '@maolab-core/types':
         specifier: file:../../../maolab-core/packages/types
         version: file:../maolab-core/packages/types
@@ -3976,6 +3981,7 @@ packages:
   '@maolab-core/knowledge@file:../maolab-core/packages/knowledge':
     resolution: {directory: ../maolab-core/packages/knowledge, type: directory}
     peerDependencies:
+      '@maolab-core/course-package': ^0.1.0
       '@maolab-core/db': ^0.1.0
       '@maolab-core/types': ^0.1.0
       pg: ^8.16.3
@@ -10138,8 +10144,9 @@ snapshots:
     transitivePeerDependencies:
       - pg-native
 
-  '@maolab-core/knowledge@file:../maolab-core/packages/knowledge(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)':
+  '@maolab-core/knowledge@file:../maolab-core/packages/knowledge(@maolab-core/course-package@file:../maolab-core/packages/course-package)(@maolab-core/db@file:../maolab-core/packages/db(pg@8.23.1))(@maolab-core/types@file:../maolab-core/packages/types)(pg@8.23.1)':
     dependencies:
+      '@maolab-core/course-package': file:../maolab-core/packages/course-package
       '@maolab-core/db': file:../maolab-core/packages/db(pg@8.23.1)
       '@maolab-core/types': file:../maolab-core/packages/types
       pg: 8.23.1

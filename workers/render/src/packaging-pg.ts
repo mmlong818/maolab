@@ -1,9 +1,9 @@
 // S4：export-package 任务的 PG 版依赖（worker 入口与本机排空脚本共用）。
 import { PgExports } from '@maolab/domain'
 import type { SigningKey } from '@maolab-core/course-package'
-import { PgKnowledge } from '@maolab-core/knowledge'
+import { MAINLAND_DATASET, PgKnowledge } from '@maolab-core/knowledge'
 import type pg from 'pg'
-import { KNOWLEDGE_DATASET_NAME, type PackagingDeps } from './package-export.ts'
+import type { PackagingDeps } from './package-export.ts'
 
 export function createPgPackaging(pool: pg.Pool, options: { schema?: string; knowledgeSchema: string; signingKey: SigningKey | undefined; coreVersion: string }): PackagingDeps {
   const exports = new PgExports(pool, { ...(options.schema ? { schema: options.schema } : {}) })
@@ -18,7 +18,7 @@ export function createPgPackaging(pool: pg.Pool, options: { schema?: string; kno
       const row = r.rows[0]
       return [owner, row?.external_id, row?.display_name, row?.email].filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
     },
-    datasetVersion: () => knowledge.datasetVersion(KNOWLEDGE_DATASET_NAME),
+    datasetVersion: () => knowledge.datasetVersion(MAINLAND_DATASET),
     knowledgePoints: async (ids) => (await knowledge.byIds(ids)).map((p) => ({ id: p.id, subject: p.subject, gradeBand: p.gradeBand })),
   }
 }

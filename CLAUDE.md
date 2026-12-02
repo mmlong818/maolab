@@ -23,7 +23,7 @@ docs/plans/         实施计划；docs/ISSUES.md 小问题与缺省决定
 
 ## 数据库
 
-PG 库 `maolab_prep`（登录角色 `maolab_prep`）；测试库 `maolab_prep_test`。schema：`account`、`kp`（k12-knowledge-points 只读副本，用 maolab-core 的 `import-k12.ts --schema kp` 导入）、`course`、`harness`。迁移在 `packages/domain/migrations`，api 启动时执行。
+PG 库 `maolab_prep`（登录角色 `maolab_prep`）；测试库 `maolab_prep_test`。schema：`account`、`kp`（大陆知识点包 kp-cn 的只读副本：maolab-core `build:seed` 由签名知识点包生成 seed，prep-api 启动时设 `MAOLAB_KP_SEED_FILE` + `MAOLAB_KP_PUBLIC_KEYS`（`apps/prep-api/seed/kp-public-keys.pem`）验签后按数据集替换，见 maolab-ai-learning `docs/deploy/2026-12-03-kp-packages.md`）、`course`、`harness`。迁移在 `packages/domain/migrations`，api 启动时执行。
 
 ## 命令
 

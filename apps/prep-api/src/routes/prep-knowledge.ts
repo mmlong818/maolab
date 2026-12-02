@@ -1,8 +1,8 @@
-// 知识点选择（S3）：k12-knowledge-points 数据集没有教材章节树，老师按学段、学科与关键词检索（maolab-core/knowledge 的 PgKnowledge，
+// 知识点选择（S3）：知识点数据集（kp-cn）这里不用教材章节树，老师按学段、学科与关键词检索（maolab-core/knowledge 的 PgKnowledge，
 // schema 同备课的 config.prep.knowledgeSchema）。选中的知识点 id 交给 POST /api/prep/courses 建课。
 // 关键词为空时必须带学段或学科，否则拒绝（不扫整张表）；limit 缺省 20、上限 100。
 import type { FastifyPluginAsync } from 'fastify'
-import { DATASET_NAME, PgKnowledge } from '@maolab-core/knowledge'
+import { MAINLAND_DATASET, PgKnowledge } from '@maolab-core/knowledge'
 import { GRADE_BANDS, isGradeBand } from '@maolab-core/types'
 
 const MAX_QUERY = 80
@@ -41,7 +41,7 @@ export const prepKnowledgeRoutes: FastifyPluginAsync = async (app) => {
     const bySubject = new Map<string, string[]>()
     for (const row of r.rows) bySubject.set(row.grade_band, [...(bySubject.get(row.grade_band) ?? []), row.subject])
     return {
-      datasetVersion: (await knowledge.datasetVersion(DATASET_NAME)) ?? null,
+      datasetVersion: (await knowledge.datasetVersion(MAINLAND_DATASET)) ?? null,
       gradeBands: GRADE_BANDS.filter((band) => bySubject.has(band)).map((band) => ({ gradeBand: band, subjects: [...bySubject.get(band)!].sort() })),
     }
   })

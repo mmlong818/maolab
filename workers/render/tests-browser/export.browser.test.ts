@@ -61,7 +61,7 @@ describe.skipIf(!executablePath)('export through a real browser', () => {
     const keys = generateSigningKeyPair()
     const bytes = buildPackage({
       packageId: 'pk_browsertest01', version: 1, title: '浏览器截图', subject: '语文', gradeBand: '初中', kpIds: ['kp-1'],
-      knowledgeDataset: { name: 'k12-knowledge-points', version: 'v' }, pages: [{ title: '第一页', text: '', png }], outline: '课程：浏览器截图（共 1 页）',
+      knowledgeDataset: { name: 'kp-cn', version: 'v' }, pages: [{ title: '第一页', text: '', png }], outline: '课程：浏览器截图（共 1 页）',
       exporter: { product: 'maolab', coreVersion: '0.1.0' }, identifiers: [],
     }, signingKeyFromPem(keys.privateKeyPem))
     expect(readPackage(bytes, { publicKeys: publicKeysFromPem([keys.publicKeyPem]) }).lesson.pages).toHaveLength(1)

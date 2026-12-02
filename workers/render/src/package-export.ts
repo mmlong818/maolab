@@ -5,13 +5,12 @@
 import { courseArtifactUrl, createMainlineCourseStore, GenerationRenderRunError, packageContentOf, packageDraftOf, planProjectionExport, projectionRenderUrl } from '@maolab/course'
 import { deflateSync, crc32 } from 'node:zlib'
 import { ALLOWED_PNG_CHUNKS, buildPackage, PackageError, PAGE_HEIGHT, PAGE_WIDTH, type GradeBand, type SigningKey } from '@maolab-core/course-package'
+import { CN_CURRICULUM, MAINLAND_DATASET } from '@maolab-core/knowledge'
 import { PACKAGE_CONTENT_TYPE, type OwnerExports, type RenderJob } from '@maolab/domain'
 import type { CapturedProjection } from './capture.ts'
 import { RenderWorkerError, type RenderWorkerErrorCode } from './errors.ts'
 import { installProjectionRoutes } from './page-host.ts'
 import { captureChecked, type RenderJobDeps } from './jobs.ts'
-
-export const KNOWLEDGE_DATASET_NAME = 'k12-knowledge-points'
 
 export interface PackagingDeps {
   /** MAOLAB_PACKAGE_SIGNING_KEY；没配置时任务不可重试地失败 */
@@ -105,7 +104,7 @@ export async function exportPackage(job: RenderJob, deps: RenderJobDeps): Promis
 
   const build = async (version: number) => {
     const datasetVersion = await packaging.datasetVersion()
-    if (!datasetVersion) return fail('KNOWLEDGE_DATASET_MISSING', '知识点数据集没有导入（kp.datasets 里没有 k12-knowledge-points）。')
+    if (!datasetVersion) return fail('KNOWLEDGE_DATASET_MISSING', `知识点数据集没有导入（kp.datasets 里没有 ${MAINLAND_DATASET}）。`)
     const points = await packaging.knowledgePoints(draft.draft.kpIds)
     const first = points.find((p) => p.id === draft.draft.kpIds[0])
     if (!first) return fail('KNOWLEDGE_DATASET_MISSING', '课程的知识点不在知识点数据集里。', { kpIds: draft.draft.kpIds })
@@ -119,7 +118,10 @@ export async function exportPackage(job: RenderJob, deps: RenderJobDeps): Promis
           subject: first.subject,
           gradeBand: first.gradeBand,
           kpIds: draft.draft.kpIds,
-          knowledgeDataset: { name: KNOWLEDGE_DATASET_NAME, version: datasetVersion },
+          knowledgeDataset: { name: MAINLAND_DATASET, version: datasetVersion },
+          // 格式 1.1：备课只用大陆知识点包，课程体系固定 cn-2022；knowledgePackage 记导出时 kp.datasets 里 kp-cn 的版本
+          curriculum: CN_CURRICULUM,
+          knowledgePackage: { dataset: MAINLAND_DATASET, version: datasetVersion },
           pages: content.pages.map((page, index) => ({ ...page, png: pngs[index]! })),
           outline: content.outline,
           exporter: { product: 'maolab', coreVersion: packaging.coreVersion },
