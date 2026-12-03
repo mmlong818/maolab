@@ -14,7 +14,8 @@ interface SearchQuery { q?: string; gradeBand?: string; subject?: string; limit?
 
 export const prepKnowledgeRoutes: FastifyPluginAsync = async (app) => {
   const { pool, config } = app.deps
-  const knowledge = new PgKnowledge(pool, { schema: config.prep.knowledgeSchema })
+  // 同一组表里可能还有中国台湾等数据集：检索与菜单只看大陆 kp-cn
+  const knowledge = new PgKnowledge(pool, { schema: config.prep.knowledgeSchema, datasets: [MAINLAND_DATASET] })
 
   app.get<{ Querystring: SearchQuery }>('/api/prep/knowledge/search', async (req, reply) => {
     const q = (req.query.q ?? '').trim()
@@ -37,7 +38,7 @@ export const prepKnowledgeRoutes: FastifyPluginAsync = async (app) => {
 
   app.get('/api/prep/knowledge/facets', async () => {
     const s = `"${knowledge.schema}"`
-    const r = await pool.query<{ grade_band: string; subject: string }>(`SELECT DISTINCT grade_band, subject FROM ${s}.knowledge_points`)
+    const r = await pool.query<{ grade_band: string; subject: string }>(`SELECT DISTINCT grade_band, subject FROM ${s}.knowledge_points WHERE dataset = $1`, [MAINLAND_DATASET])
     const bySubject = new Map<string, string[]>()
     for (const row of r.rows) bySubject.set(row.grade_band, [...(bySubject.get(row.grade_band) ?? []), row.subject])
     return {

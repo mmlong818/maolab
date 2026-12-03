@@ -82,7 +82,7 @@ export async function resetPrepSchemas(input: { courseSchema: string; knowledgeS
     await pool.query(knowledgeDdl(input.knowledgeSchema))
     const knowledge = input.fixtures.prepFixtureKnowledge()
     for (const point of knowledge.points) {
-      await pool.query(`INSERT INTO ${input.knowledgeSchema}.knowledge_points (id, canonical_name, subject, grade_band, annotations, dataset) VALUES ($1, $2, $3, $4, $5::jsonb, 'fixture')`, [point.id, point.canonical_name, point.subject, point.grade_band ?? '', point.annotations ?? '{}'])
+      await pool.query(`INSERT INTO ${input.knowledgeSchema}.knowledge_points (id, canonical_name, subject, grade_band, annotations, dataset) VALUES ($1, $2, $3, $4, $5::jsonb, 'kp-cn')`, [point.id, point.canonical_name, point.subject, point.grade_band ?? '', point.annotations ?? '{}'])
     }
     // S4：课程包的 manifest 要数据集版本（PgKnowledge.datasetVersion('kp-cn')）
     await pool.query(`INSERT INTO ${input.knowledgeSchema}.datasets (name, version, kp_count, relation_count, imported_at) VALUES ('kp-cn', 'fixture', $1, 0, now())`, [knowledge.points.length])

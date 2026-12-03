@@ -12,9 +12,9 @@ beforeAll(async () => {
   await pool.query(`DROP SCHEMA IF EXISTS ${SCHEMA} CASCADE`)
   await pool.query(knowledgeDdl(SCHEMA))
   await pool.query(`INSERT INTO ${SCHEMA}.knowledge_points (id, canonical_name, subject, grade_band, annotations, dataset) VALUES
-    ('kp-primary', '三角形面积', '数学', '小学', '{}', 'k12'),
-    ('kp-high', '焓变与反应热', '化学', '高中', $1::jsonb, 'k12'),
-    ('kp-blank', '说明文阅读', '语文', '', '{}', 'k12')`, [JSON.stringify(annotations)])
+    ('kp-primary', '三角形面积', '数学', '小学', '{}', 'kp-cn'),
+    ('kp-high', '焓变与反应热', '化学', '高中', $1::jsonb, 'kp-cn'),
+    ('kp-blank', '说明文阅读', '语文', '', '{}', 'kp-cn')`, [JSON.stringify(annotations)])
 })
 afterAll(async () => { await pool.query(`DROP SCHEMA IF EXISTS ${SCHEMA} CASCADE`); await pool.end() })
 

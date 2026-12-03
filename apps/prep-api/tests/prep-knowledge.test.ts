@@ -14,12 +14,17 @@ beforeAll(async () => {
   token = await env.token(A)
   // 夹具已有两条初中语文；再加别的学段学科与一批同名前缀的条目（limit 用）
   await env.pool.query(`INSERT INTO ${KP}.knowledge_points (id, canonical_name, subject, grade_band, summary, confidence, dataset) VALUES
-    ('kn-math-1', '二元一次方程组', '数学', '初中', '代入消元与加减消元', 0.9, 'k12'),
-    ('kn-phys-1', '二力平衡', '物理', '初中', '平衡条件', 0.95, 'k12'),
-    ('kn-math-p', '分数的意义', '数学', '小学', '', 0.8, 'k12'),
-    ('kn-chem-h', '化学反应速率', '化学', '高中', '', 0.7, 'k12')`)
-  const rows = Array.from({ length: 130 }, (_, i) => `('kn-bulk-${i}', '批量条目${i}', '历史', '高中', '', 0.5, 'k12')`).join(',')
+    ('kn-math-1', '二元一次方程组', '数学', '初中', '代入消元与加减消元', 0.9, 'kp-cn'),
+    ('kn-phys-1', '二力平衡', '物理', '初中', '平衡条件', 0.95, 'kp-cn'),
+    ('kn-math-p', '分数的意义', '数学', '小学', '', 0.8, 'kp-cn'),
+    ('kn-chem-h', '化学反应速率', '化学', '高中', '', 0.7, 'kp-cn')`)
+  const rows = Array.from({ length: 130 }, (_, i) => `('kn-bulk-${i}', '批量条目${i}', '历史', '高中', '', 0.5, 'kp-cn')`).join(',')
   await env.pool.query(`INSERT INTO ${KP}.knowledge_points (id, canonical_name, subject, grade_band, summary, confidence, dataset) VALUES ${rows}`)
+  // 同一组表里的其他数据集（中国台湾）：检索与菜单都不该看到
+  await env.pool.query(`INSERT INTO ${KP}.knowledge_points (id, canonical_name, subject, grade_band, summary, confidence, dataset) VALUES
+    ('kn-prime', '质数', '数学', '初中', '', 0.9, 'kp-cn'),
+    ('tw-prime', '质数', '数学', '初中', '', 0.99, 'kp-tw-test'),
+    ('tw-nature', '自然科学概论', '自然', '初中', '', 0.9, 'kp-tw-test')`)
   await env.pool.query(`INSERT INTO ${KP}.datasets (name, version, kp_count, relation_count, imported_at) VALUES ('kp-cn', '2026-09-04T17:50:24.144Z', 136, 0, now()) ON CONFLICT (name) DO UPDATE SET version = excluded.version, kp_count = excluded.kp_count`)
 }, 300_000)
 afterAll(async () => { await env?.close() })
@@ -41,6 +46,12 @@ test('band and subject filters narrow the result; an empty keyword with a band l
   const high = (await get(`/api/prep/knowledge/search?gradeBand=${encodeURIComponent('高中')}`)).json().items as Array<{ gradeBand: string }>
   expect(high).toHaveLength(20)
   expect(high.every((i) => i.gradeBand === '高中')).toBe(true)
+})
+
+test('search only returns kp-cn points even when another dataset has the same name', async () => {
+  const items = (await get(`/api/prep/knowledge/search?q=${encodeURIComponent('质数')}`)).json().items
+  expect(items.map((i: { id: string }) => i.id)).toEqual(['kn-prime'])
+  expect((await get(`/api/prep/knowledge/search?subject=${encodeURIComponent('自然')}`)).json().items).toEqual([])
 })
 
 test('limit is clamped to 100', async () => {
