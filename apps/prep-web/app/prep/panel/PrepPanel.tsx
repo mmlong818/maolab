@@ -33,6 +33,13 @@ export default function PrepPanel({ courseId, onSelectCourse, refreshKey, images
   const [tick, setTick] = useState(0)
   const reload = () => setTick((t) => t + 1)
 
+  // 图片地址里的票据 30 分钟有效：面板开着时每 10 分钟重读一次，还没显示过的图也拿得到新地址
+  useEffect(() => {
+    if (!courseId) return
+    const timer = setInterval(reload, 10 * 60_000)
+    return () => clearInterval(timer)
+  }, [courseId])
+
   useEffect(() => {
     if (!courseId) { setData(null); return }
     let active = true

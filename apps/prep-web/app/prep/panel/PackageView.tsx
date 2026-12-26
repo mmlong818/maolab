@@ -4,7 +4,7 @@
 // 版本与撤回单从 /api/prep/packages 读（新的在前）；导出任务完成（jobs 变化）后重读。下载只走产物地址（downloadHref 带 name 与 token）。
 // 撤回只在备课室生效：生成撤回单，由老师交给自习室运营执行。
 import { useEffect, useState } from 'react'
-import { withAuthToken } from '@/lib/auth/client'
+import { ticketLinkClick, withAuthToken } from '@/lib/auth/client'
 import { newRequestId, prepApi, type PrepPackage } from '../lib/api'
 import { downloadHref, isArtifactUrl } from '../lib/artifact-url'
 import { latestPackageJob, packageDownloadName, packageExportLabel, RECALL_CONFIRM, type PrepJob } from '../lib/panel-model'
@@ -60,7 +60,7 @@ export default function PackageView({ courseId, title, ready, jobs, onChanged }:
   }
 
   const link = (url: string, name: string, label: string) =>
-    isArtifactUrl(url) ? <a href={downloadHref(url, name, withAuthToken)} download={name}>{label}</a> : null
+    isArtifactUrl(url) ? <a onClick={ticketLinkClick} href={downloadHref(url, name, withAuthToken)} download={name}>{label}</a> : null
 
   return (
     <div className={styles.section}>

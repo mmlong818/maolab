@@ -1,8 +1,26 @@
 # 备课室前端静态文件 + /api 反代到 prep-api。
 # 由官方 nginx 镜像在启动时用 envsubst 渲染：API_UPSTREAM（例如 http://prep-api:8080）、ACME_UPSTREAM（cert-manager，只接 /.well-known/acme-challenge/）。只替换这两个变量（见 Dockerfile 的 NGINX_ENVSUBST_FILTER），$uri 等 nginx 变量保持原样。
 
+# 访问日志不留凭证：带会话 token、票据、平台 token 或登录授权码的查询串整段换掉；来源页地址一律去掉查询串
+map $args $log_args {
+    default                                             $is_args$args;
+    "~*(^|&)[^=&]*(token|ticket|code|state)[^=&]*="    "?[redacted]";
+}
+# 记原始请求路径（$uri 会变成 try_files 改写后的路径）
+map $request_uri $log_path {
+    default              $request_uri;
+    "~^(?<req_path>[^?]*)\?" $req_path;
+}
+map $http_referer $log_referer {
+    default              $http_referer;
+    "~^(?<ref_path>[^?]*)\?" $ref_path;
+}
+log_format redacted '$remote_addr - $remote_user [$time_local] "$request_method $log_path$log_args $server_protocol" '
+                    '$status $body_bytes_sent "$log_referer" "$http_user_agent" "$http_x_forwarded_for"';
+
 server {
     listen 8080;
+    access_log /var/log/nginx/access.log redacted;
     server_name _;
     root /usr/share/nginx/html;
     server_tokens off;

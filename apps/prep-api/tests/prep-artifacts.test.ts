@@ -39,6 +39,13 @@ test('artifacts: owner downloads with the stored type and nosniff; svg gets a sa
   expect(s.headers['content-security-policy']).toBe("sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:")
   expect(s.headers['cache-control']).toBe('private, no-store')
   expect(s.headers['content-disposition']).toBeUndefined()
+  // 只读票据：本人能取，别人的 404，别的接口不认，凭票据不给新票据
+  const ticketOf = async (token: string) => encodeURIComponent(String((await get('/api/prep/status', { 'x-session-token': token })).headers['x-media-ticket']))
+  const viaTicket = await get(`/api/prep/artifacts/${png.id}?name=x&ticket=${await ticketOf(ta)}`)
+  expect([viaTicket.statusCode, viaTicket.headers['x-media-ticket']]).toEqual([200, undefined])
+  expect((await get(`/api/prep/artifacts/${png.id}?ticket=${await ticketOf(tb)}`)).statusCode).toBe(404)
+  expect((await get(`/api/prep/courses?ticket=${await ticketOf(ta)}`)).statusCode).toBe(401)
+  expect((await get(`/api/prep/artifacts/${png.id}?ticket=nope`)).statusCode).toBe(401)
   const p = await get(`/api/prep/artifacts/${png.id}`, { 'x-session-token': ta })
   expect([p.statusCode, p.headers['content-type'], p.rawPayload.length]).toEqual([200, 'image/png', 11])
   expect(p.headers['content-security-policy']).toBeUndefined()

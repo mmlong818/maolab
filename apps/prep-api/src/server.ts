@@ -5,6 +5,7 @@ import type pg from 'pg'
 import { PgPrepConversations } from '@maolab/domain'
 import { authEnabled, type ApiConfig } from './config.ts'
 import { getToken } from './auth/token.ts'
+import { issueTicket, readTicket, TICKET_HEADER, TICKET_ROUTES } from './auth/ticket.ts'
 import { isPrepKey, routeKey } from './auth/route-path.ts'
 import { accountRoutes } from './routes/account.ts'
 import { isPrepRenderPath, prepRoutes } from './routes/prep.ts'
@@ -48,7 +49,7 @@ export function redactTokenQuery(url: string): string {
     const name = eq < 0 ? part : part.slice(0, eq)
     let decoded = name
     try { decoded = decodeURIComponent(name.replace(/\+/g, ' ')) } catch { /* 解不开按原样比对 */ }
-    return decoded.trim().toLowerCase() === 'token' ? `${name}=[redacted]` : part
+    return ['token', 'ticket'].includes(decoded.trim().toLowerCase()) ? `${name}=[redacted]` : part
   })
   return `${url.slice(0, q)}?${params.join('&')}`
 }
@@ -102,9 +103,13 @@ export async function buildServer({ pool, config, store = new PgCredentialStore(
       return true
     }
     const token = getToken(req)
-    const userId = token ? await auth.authenticate(token) : null
+    // 没带会话 token 的图片与下载请求认只读票据（auth/ticket.ts）
+    const byTicket = !token && (req.method === 'GET' || req.method === 'HEAD') && TICKET_ROUTES.has(routeKey(req))
+    const userId = token ? await auth.authenticate(token) : byTicket ? readTicket(config.secretKey, (req.query as { ticket?: unknown } | undefined)?.ticket) : null
     if (!userId) { reply.code(401).send(LOGIN_REQUIRED); return false }
     req.user_id = String(userId)
+    const ticket = byTicket ? undefined : issueTicket(config.secretKey, req.user_id)
+    if (ticket) reply.header(TICKET_HEADER, ticket)
     return true
   }
   app.decorate('authenticateRequest', (req: FastifyRequest, reply: FastifyReply) => authenticateRequest(req, reply))
